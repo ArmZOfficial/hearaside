@@ -398,6 +398,13 @@ macOS (Q4): Logic รับเฉพาะ AU ต้องตรวจใน R0.
 | R5.4 | JoinClient (HRA2/HRA3 + UDP), RoomHost (ใช้ `hs-engine` + ShareServer เขียน bus ให้ OBS) | เป้าใน PLAN-karaoke-exe หัวข้อ 1 (ไมค์ → หูฟัง ≤ 10 ms ที่ ASIO 128) |
 | R5.5 | MainWindow + AudioSettings + AccountPanel + SettingsPanel ด้วย `hs-ui` + หน้า About (license GPL-3.0, OFL ของ Anuphan) | ui snapshot เทียบภาพเดิม, ArmZ ยอมรับหน้าตา |
 | R5.6 | อ่านค่าตั้งของ HAS Karaoke เดิม | อัปเดตทับแล้วค่าไม่หาย |
+| R5.7a | (Jamulus, ดู [handoff](handoff/2026-11-01-jamulus-latency.md), ArmZ ขอ 1 พ.ย. 2026: ความหน่วงต่ำสุด) วัดฐานก่อน: net-sim K2.1 + `jitterP95Ms`, timer resolution ของ Windows, ขนาด packet ขาลงของ Hub | มีตัวเลขฐาน ms ต่อขั้นใน handoff |
+| R5.7b | sender แบบ event (ไม่ `sleep_for`) + MMCSS "Pro Audio" | ลดได้ตามที่วัด, ไม่มีเสียงขาดเพิ่ม |
+| R5.7c | packet 128 / 64 frame (ตรวจว่า ShareServer / Hub รับ `frames` ทุกค่า) + Opus `RESTRICTED_LOWDELAY` | ไม่เปลี่ยน wire, ลด ≥ 5 ms ต่อรอบ |
+| R5.7d | jitter buffer แบบช่อง packet: ถอดรหัส / ปกปิดตอนเล่น + Opus FEC, ตั้งขนาดจากอัตรา error (แบบ Jamulus `buffer.cpp`) แทน p95, เริ่มต่ำแล้วโตเร็ว | gap/min ไม่แย่กว่าเดิมใน net-sim, หน่วงลดตามที่วัด |
+| R5.7e | RoomHost มิกซ์ตาม tick ของเน็ต ตัด buffer ซ้อน + มิกซ์ต่อ client แบบขนาน | ลด 3–10 ms, CPU ไม่เกินเดิม |
+| R5.7f | TCP fallback เป็นทางสุดท้าย + เตือน "TCP หน่วงสูง", keepalive timeout ~2 s + เข้าห้องใหม่อัตโนมัติ, DSCP EF | ทดสอบตัดเน็ต / loss ผ่าน |
+| R5.7g | (ทีหลัง) Opus custom mode เป็น codec ใหม่ใน HRA3 (เจรจาใน init JSON, เบราว์เซอร์ใช้ Opus ปกติต่อ) | ต้องเพิ่มเวอร์ชัน wire ตามหัวข้อ 3 |
 
 ### R6: HEARASIDE Track ใน Rust
 

@@ -3,7 +3,8 @@
 Thank you for your interest in contributing to **HEARASIDE**! Whether you are fixing a bug, porting a module to Rust, improving documentation, or testing DAW compatibility, contributions are welcome.
 
 For active roadmap tracking and current handoff state, see:
-- [`docs/PLAN-rust-migration.md`](docs/PLAN-rust-migration.md) — C++/JUCE → Rust migration plan and phase status table
+- [`docs/PLAN-rust-migration.md`](docs/PLAN-rust-migration.md) — C++/JUCE → Rust migration plan and phase status table (`R0–R9`)
+- [`docs/PLAN-oss-ecosystem.md`](docs/PLAN-oss-ecosystem.md) — Open-source launch, `crates.io` extraction & community growth plan (`O0–O5`)
 - [`docs/HANDOFF.md`](docs/HANDOFF.md) — Current open tasks and collaborator handoff notes
 - [`docs/PLAN-v2-realtime-karaoke.md`](docs/PLAN-v2-realtime-karaoke.md) & [`docs/PLAN-karaoke-exe.md`](docs/PLAN-karaoke-exe.md) — Real-time karaoke & desktop client plans
 

@@ -1,5 +1,16 @@
 # HEARASIDE
 
+> **Free, open-source (MIT) VST3/VST2 audio routing & remote singing suite for music streamers.**
+> Separate **"What you hear"** in your headphones from **"What viewers hear"** in OBS, Streamlabs, or TikTok LIVE Studio — directly from your DAW with zero virtual audio cables.
+>
+> - **Direct DAW -> OBS audio:** Lock-free cross-process shared memory (protocol v14), adaptive low-latency buffering, PI clock-drift compensation, ITU-R BS.1770 LUFS metering, and a lookahead brick-wall limiter.
+> - **8-person remote Friends Room & HAS Karaoke:** Low-latency WebRTC/Opus (5 ms) remote singing with Jamulus-style mix-minus, automatic viewer timeline alignment (*Line up*), DAW plugin processing for remote vocals, and a standalone ASIO-direct companion app.
+> - **Ongoing C++/JUCE -> Rust migration:** Actively migrating the ~43k-line C++ codebase to pure MIT-licensed Rust (`rust/` workspace & branch [`rs/R3.3-share-server`](https://github.com/ArmZOfficial/hearaside/tree/rs/R3.3-share-server), see [`docs/PLAN-rust-migration.md`](docs/PLAN-rust-migration.md)) for memory safety, real-time audio guarantees, and cross-platform Windows/macOS support.
+>
+> Website & downloads: [hearaside.netlify.app](https://hearaside.netlify.app) · [GitHub Releases](https://github.com/ArmZOfficial/hearaside/releases) · [Rust migration tooling](rust/README.md)
+
+---
+
 ปลั๊กอิน VST3 (และ VST2 ถ้ามี license) สำหรับสตรีมเมอร์สายดนตรี แยก **"เสียงที่คุณได้ยิน"** ในหูฟัง ออกจาก **"เสียงที่คนดูได้ยิน"** แล้วส่งเสียงฝั่งคนดูเข้า OBS โดยตรง ไม่ต้องใช้ virtual cable
 
 > ตัวอย่างเคสหลัก: แทร็กร้องตั้ง `คุณได้ยิน = ปิด`, `คนดูได้ยิน = เปิด` คนดูได้ยินเสียงร้องที่ผ่าน EQ / Comp / Reverb แล้ว แต่ในหูฟังคุณไม่ได้ยินเสียงตัวเอง
